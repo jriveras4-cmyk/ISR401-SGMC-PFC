@@ -38,8 +38,8 @@ Universidad Técnica Estatal de Quevedo · Facultad de Ciencias de la Computaci�
 Comandos, desde la raíz del repositorio:
 
 ```bash
-git clone https://github.com/jriveras4-cmyk/ISR401-SGMC.git
-cd ISR401-SGMC/PFC/E1
+git clone https://github.com/jriveras4-cmyk/ISR401-SGMC-PFC.git
+cd ISR401-SGMC-PFC/PFC/E1
 latexmk -pdf main.tex
 ```
 
