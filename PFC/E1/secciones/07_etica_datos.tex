@@ -1,3 +1,28 @@
 % Responsable: Freddy Rochina
 \section{Ética y tratamiento de datos}
 \label{sec:etica}
+
+El levantamiento de requisitos para el Sistema de Gestión de Microcréditos (SGMC) de la Caja de Ahorros 7 Colinas (ubicada en Guaranda, provincia de Bolívar) involucra flujos financieros y operativos sensibles. Por ello, el equipo aplicó protocolos formales de ética y protección de datos personales en cada técnica de elicitación ejecutada.
+
+\subsection{Consentimiento informado por instrumento}
+De acuerdo con la naturaleza de cada parte interesada, se aplicaron dos modalidades de consentimiento previo y voluntario:
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Entrevista y observación al personal:} Previo a la sesión con el Representante Legal de la organización, se suscribió el Formulario de Consentimiento Informado institucional (\texttt{PFC-ISR401-SGMC-A03}, versión 1.0) el 21 de noviembre de 2026, con anterioridad a la entrevista realizada el 22 de noviembre de 2026. En él se detalló el carácter estrictamente académico del estudio en la asignatura Ingeniería de Requerimientos (ISR-401) de la Universidad Técnica Estatal de Quevedo y se obtuvieron autorizaciones específicas para la grabación en audio y video, fotografías del entorno sin rostros ni documentos legibles, y citas textuales anonimizadas bajo licencia Creative Commons Atribución 4.0 Internacional (CC BY 4.0).
+    \item \textbf{Cuestionario a solicitantes y beneficiarios:} Antes de desplegar las preguntas (mediante formulario institucional \texttt{@uteq.edu.ec} o en formato impreso), el instrumento presenta un texto informativo sobre el objetivo académico, la participación libre y el derecho a interrumpir la encuesta en cualquier momento, exigiendo la marcación expresa de la casilla de aceptación previa.
+\end{itemize}
+
+\subsection{Anonimización y cumplimiento normativo}
+El tratamiento de la información recopilada cumple con los principios de licitud, minimización y confidencialidad establecidos en la Ley Orgánica de Protección de Datos Personales del Ecuador (LOPDP) \cite{lopdp2021} y su Reglamento General \cite{rlopdp2023}. Para resguardar la privacidad de la entidad y de sus socios, se aplicaron las siguientes medidas:
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Codificación en entrevista y observación:} En todos los artefactos públicos se sustituyó el nombre, número de cédula, firma y contacto del entrevistado por el identificador \texttt{ENTR-01} y su rol genérico de Representante Legal. Durante la observación directa se emplearon únicamente casos anonimizados.
+    \item \textbf{Anonimato estructural en el cuestionario:} El cuestionario dirigido a solicitantes fue diseñado sin campos de identificación personal (omitiendo nombres, números de cédula, teléfonos o correos electrónicos), procesando los resultados exclusivamente mediante frecuencias y distribuciones agregadas.
+    \item \textbf{Exclusión de registros financieros reales:} No se solicitaron ni almacenaron estados de cuenta individuales, historiales crediticios reales, saldos contables ni credenciales de acceso; los modelos documentan únicamente reglas de negocio y flujos operativos con valores ficticios.
+\end{itemize}
+
+\subsection{Custodia, retención y control de acceso}
+Siguiendo los lineamientos del docente responsable de la asignatura, la gestión y custodia de las evidencias se divide en dos niveles de acceso:
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Repositorio público (GitHub):} En la carpeta \texttt{PFC/E1/evidencias/} se publica únicamente la copia censurada (enmascarada) del consentimiento informado, en la cual la firma y el número de cédula del participante han sido ocultados manteniendo visible el código \texttt{ENTR-01}, junto con el manifiesto de evidencias (\texttt{MANIFIESTO.md}) que registra las huellas digitales SHA-256 tanto del consentimiento como de la grabación audiovisual.
+    \item \textbf{Carpeta institucional privada (Google Drive y SGA):} El ejemplar original sin censurar del consentimiento informado y la grabación audiovisual original de la entrevista se resguardan en la carpeta privada institucional de Google Drive (\texttt{@uteq.edu.ec}) compartida con el docente responsable (\texttt{Ing. Gleiston Cicerón Guerrero Ulloa, PhD}) y en el sistema de gestión académica (SGA).
+\end{itemize}
+Conforme a la cláusula de retención del formulario de consentimiento, el material identificable será conservado por un plazo máximo de 24 meses posteriores al cierre del período académico 2026--2027 SPA, tras lo cual será destruido de forma definitiva, manteniéndose únicamente los resultados anonimizados.
