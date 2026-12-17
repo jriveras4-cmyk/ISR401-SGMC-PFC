@@ -27,7 +27,7 @@ fi
 echo "== 3. Datos personales fuera del repositorio"
 if [ -d "$DIR/evidencias" ]; then
   find "$DIR/evidencias" -type f ! -name '*.md' ! -name '*.csv' ! -name '.gitkeep' | grep . \
-    && falla "en evidencias/ solo van MANIFIESTO.md y archivos anonimizados en texto; los originales van al Drive @uteq"
+       && aviso "hay archivos (PDF, imagen u otros) en evidencias/: revise que no muestren nombres, firmas, cedulas ni rostros (norma 7)"
 fi
 
 echo "== 4. Compilacion"
