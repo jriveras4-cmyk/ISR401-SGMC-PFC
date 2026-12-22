@@ -16,9 +16,14 @@ jobs:
             texlive-lang-spanish texlive-publishers texlive-fonts-recommended poppler-utils
       - name: Compilar y verificar PFC/E1
         run: bash scripts/verificar.sh PFC/E1
-      - name: Guardar el PDF generado
+           - name: Compilar y verificar TA-PFC-02
+        if: always()
+        run: bash scripts/verificar.sh TA-PFC-02
+      - name: Guardar los PDF generados
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: main-pdf-E1
-          path: PFC/E1/main.pdf
+          name: pdf-generados
+          path: |
+            PFC/E1/main.pdf
+            TA-PFC-02/main.pdf
