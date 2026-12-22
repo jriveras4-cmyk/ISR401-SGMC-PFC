@@ -1,0 +1,59 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-tabla]{babel}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\graphicspath{{figuras/}{../PFC/E1/figuras/}}
+
+\title{TA-PFC-02 · Proyecto Fin de Curso, entrega 2\\
+Elicitación con evidencias, análisis, priorización y casos de uso\\
+SGMC -- Sistema de Gestión de Microcréditos}
+\author{Universidad Técnica Estatal de Quevedo\\
+Facultad de Ciencias de la Computación · Carrera de Software\\
+Ingeniería de Requerimientos (ISR-401) · Paralelo B\\[0.6em]
+RIVERA SUAREZ JONATHAN JAVIER (líder)\\
+CHAVARRIA CUENCA TAHINY MEL\\
+ROCHINA ROCHINA FREDDY DAVID}
+\date{SPA 2026--2027}
+
+\begin{document}
+\maketitle
+\tableofcontents
+\newpage
+
+% ---------- Parte I. Entrega 1 corregida ----------
+% Las secciones de la E1 se corrigen en su propio archivo (PFC/E1/secciones/),
+% asi el historial de cada archivo muestra las correcciones y su autor.
+\part{Entrega 1 corregida}
+\input{../PFC/E1/secciones/01_organizacion}        % Jonathan
+\input{../PFC/E1/secciones/02_vision_alcance}      % Jonathan
+\input{../PFC/E1/secciones/03_partes_interesadas}  % Jonathan
+\input{../PFC/E1/secciones/04_contexto}            % Jonathan
+\input{../PFC/E1/secciones/05_plan_elicitacion}    % Mel
+\input{../PFC/E1/secciones/06_gestion_proyecto}    % Mel
+\input{../PFC/E1/secciones/07_etica_datos}         % Freddy
+
+% ---------- Parte II. Entrega 2 ----------
+\part{Entrega 2}
+\input{secciones/10_registro_correcciones}   % Freddy
+\input{secciones/11_ejecucion_elicitacion}   % Mel
+\input{secciones/12_requisitos_funcionales}  % Jonathan
+\input{secciones/13_analisis_requisitos}     % Freddy
+\input{secciones/14_priorizacion_moscow}     % Mel
+\input{secciones/15_casos_uso}               % Jonathan (diagrama) y Mel (casos detallados)
+\input{secciones/16_declaracion_ia}          % Freddy
+
+\appendix
+\input{../PFC/E1/instrumentos/guion}             % Mel
+\input{../PFC/E1/instrumentos/cuestionario}      % Mel
+\input{../PFC/E1/instrumentos/guia_observacion}  % Mel
+
+\bibliographystyle{IEEEtran}
+\bibliography{referencias}
+\end{document}
