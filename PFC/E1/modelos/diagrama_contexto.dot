@@ -1,0 +1,32 @@
+// Diagrama de contexto del SGMC - Caja de Ahorros 7 Colinas (Graphviz).
+// Fuente: entrevista ENTR-01. Generar la figura con: dot -Tpng diagrama_contexto.dot -o ../figuras/diagrama_contexto.png
+digraph G {
+  graph [rankdir=LR, dpi=200, nodesep=0.35, ranksep=1.6, fontname="Helvetica", splines=true];
+  node [fontname="Helvetica", fontsize=11, style=filled];
+  edge [fontname="Helvetica", fontsize=9, color="#555555", fontcolor="#333333"];
+  node [shape=box, fillcolor="#F4F4F4", color="#444444"];
+  SOC [label="Socio"];
+  ASE [label="Asesor de crédito"];
+  DEC [label="Instancia de decisión\n(gerencia, órgano directivo,\nórgano de control, jefes de crédito)"];
+  CAJ [label="Cajero(a)"];
+  REP [label="Representante legal"];
+  SGMC [label="SGMC\nSistema de Gestión\nde Microcréditos", shape=circle, fillcolor="#DCE7F7", color="#2B5797", penwidth=2, fontsize=13, width=2.0, fixedsize=true];
+  node [shape=box3d, fillcolor="#FFF6E3"];
+  BAN [label="Banco Pichincha"];
+  SMS [label="Servicio de mensajes\nde texto"];
+  SIA [label="Sistema interno actual\nde la caja"];
+  { rank=same; SOC; ASE; DEC; CAJ; REP; }
+  { rank=same; BAN; SMS; SIA; }
+  SOC -> SGMC [label="consulta de solicitud, saldo y cuotas"];
+  SOC -> SGMC [label="estado, tabla de amortización y avisos", dir=back];
+  ASE -> SGMC [label="datos de solicitud, evaluación\ny decisión (montos pequeños)"];
+  DEC -> SGMC [label="resolución de montos altos"];
+  SGMC -> DEC [label="solicitudes de montos altos", constraint=false];
+  CAJ -> SGMC [label="entregas y pagos en ventanilla"];
+  SGMC -> REP [label="reportes de cartera para la SEPS", constraint=false];
+  REP -> SGMC [style=invis];
+  BAN -> SGMC [label="comprobantes de depósito\ny transferencia", dir=forward];
+  SGMC -> SMS [label="aviso de cuota por vencer"];
+  SGMC -> SIA [label="historial y días de atraso\n(por acordar)", dir=both, style=dashed];
+  SGMC -> BAN [style=invis];
+}
