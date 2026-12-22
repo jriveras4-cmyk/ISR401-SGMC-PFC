@@ -1,3 +1,51 @@
 % Responsable: Jonathan Rivera
 \section{Partes interesadas}
 \label{sec:partes}
+
+Las partes interesadas se identificaron a partir de la entrevista ENTR-01, en la que el representante legal describió quiénes intervienen en el proceso de microcrédito (min 06:00--07:00 y 17:00). Se registran por su rol, sin nombres personales. La influencia indica cuánto pueden decidir sobre el sistema y su alcance; el interés, cuánto les afecta el sistema en su trabajo diario. La ubicación de cada rol es una valoración del equipo basada en lo que describió el entrevistado.
+
+\begin{table}[htbp]
+\centering
+\caption{Partes interesadas del SGMC.}
+\label{tab:partes}
+\small
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{2.7cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{1.25cm}>{\raggedright\arraybackslash}p{1.35cm}>{\raggedright\arraybackslash}p{2.45cm}@{}}
+\toprule
+\textbf{Rol} & \textbf{Participación e interés (fuente)} & \textbf{Influ\-encia} & \textbf{Interés} & \textbf{Acceso para la elicitación} \\
+\midrule
+Representante legal & Responde por la institución y autoriza las excepciones; pidió el sistema (min 06:00, 25:00). & Alta & Alto & Entrevistado (ENTR-01) \\
+Gerencia & Decide los créditos de montos altos (min 17:00). & Alta & Alto & Por medio del representante legal \\
+Jefe de crédito & Decide los créditos de montos altos (min 17:00). & Alta & Alto & Por medio del representante legal \\
+Órgano directivo & Participa en la decisión de montos altos (min 17:00). & Alta & Medio & Por medio del representante legal \\
+Asesor de crédito & Atiende al socio, registra la solicitud, decide montos pequeños, llama y visita en la cobranza (min 08:00, 17:00, 29:00). & Media & Alto & Por medio del representante legal \\
+Órgano de control & Participa en la decisión de montos altos y vigila el cumplimiento (min 17:00). & Alta & Bajo & Por medio del representante legal \\
+SEPS & Controla a la caja y recibe sus informes mensuales y anuales (min 43:00, 49:00). & Alta & Bajo & Normativa publicada \\
+Socio & Solicita el crédito, firma, paga sus cuotas y quiere consultar su crédito (min 04:00, 53:00). & Baja & Alto & Cuestionario \\
+Encargado de cobranza & Hace seguimiento a cuotas atrasadas y verifica pagos recibidos (min 06:00, 33:00). & Baja & Alto & Por medio del representante legal \\
+Cajero(a) & Entrega el dinero y recibe pagos en ventanilla (min 27:00, 33:00). & Baja & Medio & Observación en ventanilla \\
+Analista financiero & Mencionado entre quienes intervienen en el proceso (min 06:00). & Baja & Medio & Por medio del representante legal \\
+Abogados & Atienden la cobranza judicial, que hasta hoy no se ha usado (min 37:00, 41:00--43:00). & Baja & Bajo & No se requiere en esta etapa \\
+Personal administrativo & Mencionado entre quienes intervienen en el proceso (min 06:00). & Baja & Bajo & Por medio del representante legal \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Matriz poder--interés}
+La figura~\ref{fig:matriz} ubica los roles de la tabla~\ref{tab:partes} según su poder sobre las decisiones del proyecto y su interés en el sistema. Su fuente editable es \path{PFC/E1/modelos/matriz_poder_interes.puml}.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.78\textwidth]{matriz_poder_interes.png}
+\caption{Matriz poder--interés de las partes interesadas del SGMC.}
+\label{fig:matriz}
+\end{figure}
+
+\subsection{Estrategia de participación}
+\begin{itemize}[itemsep=2pt]
+\item \textbf{Gestionar de cerca} (representante legal, gerencia, jefe de crédito, órgano directivo y asesor de crédito): son quienes deciden sobre los créditos o los registran. El representante legal es el canal de contacto con la caja; con él se validan el alcance, los requisitos y su prioridad. Al asesor de crédito se le consulta sobre el registro de solicitudes y la cobranza, porque es quien hace ese trabajo.
+\item \textbf{Mantener satisfecho} (SEPS y órgano de control): no usan el sistema a diario, pero sus reglas lo condicionan. Los requisitos de reportes se revisan contra lo que la caja entrega a la SEPS.
+\item \textbf{Mantener informado} (socio, encargado de cobranza, cajero y analista financiero): el sistema cambia su trabajo o su forma de consultar el crédito. Al socio se le consulta con el cuestionario y al cajero con la observación en ventanilla.
+\item \textbf{Monitorear} (abogados y personal administrativo): su relación con el sistema es indirecta; se les consulta solo si un requisito los afecta.
+\end{itemize}
+
+Como el acceso a casi todos los roles pasa por el representante legal, su disponibilidad es un riesgo para la elicitación. Para reducirlo, las consultas se agrupan en sesiones cortas y se le envían por escrito las dudas puntuales.
