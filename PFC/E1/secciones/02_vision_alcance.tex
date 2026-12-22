@@ -1,3 +1,54 @@
 % Responsable: Jonathan Rivera
 \section{Visión y alcance}
 \label{sec:vision}
+
+\subsection{Visión}
+El SGMC será la herramienta con la que el personal de la Caja de Ahorros 7 Colinas registre cada solicitud de microcrédito, calcule sus cuotas y controle los pagos en un solo lugar, y con la que cada socio pueda consultar el estado de su crédito sin acudir a la caja. La definición de la visión y el alcance sigue el proceso de requisitos de la norma ISO/IEC/IEEE 29148 \cite{iso29148}.
+
+\subsection{Objetivos de negocio}
+Los objetivos responden a las necesidades expresadas en la entrevista ENTR-01. El valor actual de cada indicador se obtendrá con el representante legal en la siguiente consulta de elicitación, porque la entrevista no incluyó cifras de volumen ni de errores.
+
+\begin{table}[htbp]
+\centering
+\caption{Objetivos de negocio del SGMC.}
+\label{tab:objetivos}
+\small
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{0.9cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{4.0cm}>{\raggedright\arraybackslash}p{2.6cm}@{}}
+\toprule
+\textbf{ID} & \textbf{Objetivo} & \textbf{Indicador} & \textbf{Meta} \\
+\midrule
+OB-1 & Registrar en el sistema todas las solicitudes y créditos, con su cálculo de cuotas (min 06:00). & Porcentaje de créditos nuevos con solicitud, decisión y tabla de amortización registradas en el SGMC. & 100\,\% al tercer mes de uso. \\
+OB-2 & Reducir los errores en el control de pagos (min 06:00 y 32:00--33:00). & Número de pagos por mes que quedan sin asociar a un crédito o se registran con un monto distinto al comprobante. & Cero al tercer mes de uso. \\
+OB-3 & Dar al socio una forma de consultar su crédito sin acudir a la caja (min 53:00). & Porcentaje de socios con crédito vigente que consultan su saldo o próxima cuota en el SGMC al menos una vez al mes. & 50\,\% al sexto mes de uso. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Alcance}
+\textbf{Dentro del alcance}
+\begin{itemize}[itemsep=2pt]
+\item Registro de socios y de solicitudes de microcrédito y crédito de consumo, con los datos y documentos que exige la caja (min 09:00--10:00).
+\item Registro de la evaluación y de la decisión, indicando quién decidió según el monto (min 17:00--18:00).
+\item Cálculo de la tabla de amortización por cuota fija, con la tasa vigente y los cobros adicionales: seguro de desgravamen, ahorro programado y contribución SOLCA (min 21:00--24:00 y 54:00).
+\item Registro de pagos con su comprobante y asociación al crédito y a la cuota correspondiente (min 30:00--33:00).
+\item Cálculo de los días de atraso y de la mora, y registro de las notificaciones de cobranza y sus recargos (min 28:00--30:00 y 35:00--36:00).
+\item Consulta del socio sobre el estado de su solicitud, su saldo y sus próximas cuotas (min 53:00).
+\item Reportes de cartera para los informes que la caja entrega a la SEPS (min 43:00).
+\end{itemize}
+
+\textbf{Fuera del alcance}
+\begin{itemize}[itemsep=2pt]
+\item La decisión de aprobar o negar un crédito: la toman las personas autorizadas; el sistema solo la registra.
+\item La entrega de dinero y la recepción de pagos en ventanilla, y las transferencias bancarias: se siguen haciendo por los canales actuales de la caja y del Banco Pichincha.
+\item La consulta automática a la central de riesgo y el envío automático de informes a la SEPS o al SRI.
+\item La contabilidad general de la caja y la cobranza judicial.
+\item Otros productos financieros distintos del microcrédito y el crédito de consumo.
+\end{itemize}
+
+\subsection{Restricciones}
+\begin{itemize}[itemsep=2pt]
+\item \textbf{Normativa:} el sistema debe respetar la normativa y los estatutos de la SEPS (min 48:00) y la Ley Orgánica de Protección de Datos Personales; la caja no comparte datos personales de sus socios con otras entidades (min 45:00 y 47:00) \cite{lopdp2021}.
+\item \textbf{Reglas del producto:} tasa del 18\,\% en microcrédito (min 21:00); fecha de pago elegida por el socio dentro de los diez primeros días del mes y trasladada al siguiente día hábil si cae en feriado (min 22:00--23:00); atraso contado desde el día siguiente a la fecha de pago (min 35:00).
+\item \textbf{Sistema existente:} la caja ya usa un sistema interno que calcula intereses y días de atraso (min 20:00 y 34:00). El equipo debe acordar con la caja si el SGMC lo reemplaza o trabaja junto a él, para no duplicar registros.
+\item \textbf{Tamaño de la organización:} es una caja pequeña que trabaja con montos bajos (min 20:00), por lo que la solución debe ser sencilla de operar por su personal actual.
+\end{itemize}v
