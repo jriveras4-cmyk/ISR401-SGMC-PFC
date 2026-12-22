@@ -27,4 +27,40 @@ Universidad Técnica Estatal de Quevedo · Facultad de Ciencias de la Computaci�
 | `PFC/E1/figuras/` | Imágenes exportadas de los modelos. |
 | `PFC/E1/evidencias/MANIFIESTO.md` | Registro de las evidencias privadas (nombre, fecha, duración y SHA-256). Los originales están en la carpeta institucional privada compartida con el docente. |
 | `PFC/E1/main.pdf` | PDF compilado. |
-| `scripts/verificar.sh` | Comprueba la entrega: secciones
+| `scripts/verificar.sh` | Comprueba la entrega: secciones incluidas, compilación, citas y restos de plantilla. |
+| `.github/workflows/compilar.yml` | Compila y verifica el documento en cada commit (pestaña *Actions*). |
+
+## Compilación reproducible
+
+| Elemento | Valor |
+| --- | --- |
+| Distribución | TeX Live 2023 o posterior (incluye `pdflatex`, `bibtex` y `latexmk`) |
+| Paquetes de TeX Live | `texlive-latex-extra`, `texlive-lang-spanish`, `texlive-publishers` (estilo `IEEEtran`), `texlive-fonts-recommended` |
+| Archivo principal | `TA-PFC-02/main.tex` (entrega 2) · `PFC/E1/main.tex` (entrega 1) |
+| Estilo bibliográfico | `IEEEtran` |
+
+Comandos, desde la raíz del repositorio:
+
+```bash
+git clone https://github.com/jriveras4-cmyk/ISR401-SGMC-PFC.git
+cd ISR401-SGMC-PFC/TA-PFC-02
+latexmk -pdf main.tex
+```
+
+El documento de la entrega 2 lee las secciones de la entrega 1 desde `../PFC/E1/`, por eso se compila dentro del repositorio clonado completo. Para la entrega 1, el mismo comando se ejecuta en `PFC/E1/`.
+
+`latexmk` ejecuta en orden `pdflatex`, `bibtex`, `pdflatex` y `pdflatex`. Sin `latexmk`, la secuencia equivalente es:
+
+```bash
+pdflatex main.tex
+bibtex main
+pdflatex main.tex
+pdflatex main.tex
+```
+
+Para comprobar la entrega completa:
+
+```bash
+bash scripts/verificar.sh TA-PFC-02
+bash scripts/verificar.sh PFC/E1
+```
