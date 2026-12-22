@@ -1,0 +1,12 @@
+' Matriz poder-interés de las partes interesadas del SGMC
+' Roles tomados de la entrevista ENTR-01; la ubicación es valoración del equipo.
+@startuml matriz_poder_interes
+rectangle "PODER ALTO · INTERÉS BAJO\nMantener satisfecho\n\n• SEPS\n• Órgano de control" as Q1
+rectangle "PODER ALTO · INTERÉS ALTO\nGestionar de cerca\n\n• Representante legal\n• Gerencia\n• Jefe de crédito\n• Órgano directivo\n• Asesor de crédito" as Q2
+rectangle "PODER BAJO · INTERÉS BAJO\nMonitorear\n\n• Abogados\n• Personal administrativo" as Q3
+rectangle "PODER BAJO · INTERÉS ALTO\nMantener informado\n\n• Socio\n• Cajero(a)\n• Encargado de cobranza\n• Analista financiero" as Q4
+Q1 -[hidden]right- Q2
+Q3 -[hidden]right- Q4
+Q1 -[hidden]down- Q3
+Q2 -[hidden]down- Q4
+@enduml
