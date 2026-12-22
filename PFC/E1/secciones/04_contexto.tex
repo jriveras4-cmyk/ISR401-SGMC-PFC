@@ -1,3 +1,61 @@
 % Responsable: Jonathan Rivera
 \section{Contexto del sistema}
 \label{sec:contexto}
+
+\subsection{Diagrama de contexto}
+La figura~\ref{fig:contexto} muestra el SGMC como un solo proceso y las personas y sistemas externos con los que intercambia información, según la entrevista ENTR-01. Cada flecha es un flujo de información con nombre. Las personas aparecen a la izquierda y los sistemas externos a la derecha. Su fuente editable es \path{PFC/E1/modelos/diagrama_contexto.dot} (Graphviz).
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{diagrama_contexto.png}
+\caption{Diagrama de contexto del SGMC.}
+\label{fig:contexto}
+\end{figure}
+
+\begin{table}[htbp]
+\centering
+\caption{Entidades externas y flujos de información.}
+\label{tab:flujos}
+\small
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{3.1cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{1.6cm}@{}}
+\toprule
+\textbf{Entidad} & \textbf{Envía al SGMC} & \textbf{Recibe del SGMC} & \textbf{Fuente (min)} \\
+\midrule
+Socio & Consulta de solicitud, saldo y cuotas & Estado de la solicitud, tabla de amortización y avisos & 05:00, 29:00, 53:00 \\
+Asesor de crédito & Datos de la solicitud, evaluación y decisión de montos pequeños & --- & 08:00, 17:00 \\
+Instancia de decisión & Resolución de montos altos & Solicitudes de montos altos & 17:00--18:00 \\
+Cajero(a) & Entregas de dinero y pagos en ventanilla & --- & 27:00, 33:00 \\
+Representante legal & --- & Reportes de cartera para la SEPS & 43:00 \\
+Banco Pichincha & Comprobantes de depósito y transferencia & --- & 30:00--33:00 \\
+Servicio de mensajes & --- & Aviso de cuota por vencer & 29:00 \\
+Sistema interno actual & Historial del socio y días de atraso & Por acordar con la caja & 12:00, 34:00 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+El límite del sistema separa lo que hará el SGMC (registrar, calcular, controlar e informar) de lo que siguen haciendo las personas y los otros sistemas: decidir el crédito, mover el dinero y consultar la central de riesgo. La consulta a la central de riesgo no aparece en el diagrama porque queda fuera del alcance (sección~\ref{sec:vision}). La relación con el sistema interno actual se dibuja con línea discontinua porque todavía hay que acordar con la caja si el SGMC lo reemplaza o se comunica con él.
+
+\subsection{Ocho perspectivas del contexto}
+La tabla~\ref{tab:perspectivas} analiza el contexto del SGMC desde las ocho perspectivas del sílabo, a partir de lo dicho en la entrevista \cite{pohl2025}.
+
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{2.3cm}>{\raggedright\arraybackslash}p{8.3cm}>{\raggedright\arraybackslash}p{4.4cm}@{}}
+\caption{Ocho perspectivas del contexto del SGMC.}\label{tab:perspectivas}\\
+\toprule
+\textbf{Perspectiva} & \textbf{Análisis} & \textbf{Fuente y punto por confirmar} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Perspectiva} & \textbf{Análisis} & \textbf{Fuente y punto por confirmar} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+Uso & El asesor registra solicitudes y pagos; la instancia de decisión necesita ver las solicitudes de montos altos; el socio quiere consultar su saldo y sus cuotas. & Min 08:00, 17:00, 53:00. Confirmar qué consulta cada rol. \\
+Dominio & Un crédito pasa por solicitud, evaluación, decisión, firma, entrega, cuotas, atraso y cierre. Las reglas son: cuota fija, 18\,\% en microcrédito, fecha de pago en los diez primeros días y mora diaria. & Min 04:00--05:00, 21:00--23:00, 35:00, 54:00. \\
+Sistemas informáticos & La caja ya tiene un sistema interno que calcula intereses y atrasos, recibe pagos en una cuenta del Banco Pichincha y envía avisos por mensaje de texto. & Min 20:00, 29:00, 30:00, 34:00. Confirmar el nombre y los datos del sistema interno. \\
+Desarrollo & Casi todo el acceso a la caja pasa por el representante legal, lo que condiciona el calendario de elicitación y validación. & Min 25:00. Acordar fechas de las siguientes sesiones. \\
+Negocio & La caja busca reducir errores, controlar mejor los pagos y la mora y entregar los informes a la SEPS. Es pequeña y trabaja con montos bajos. & Min 06:00, 20:00, 43:00. Obtener cifras de socios, créditos y mora. \\
+Innovación & El representante considera necesaria una aplicación tipo banca móvil para que los socios consulten su crédito y confíen más en la caja. & Min 53:00. Confirmar si debe ser aplicación móvil o página web. \\
+Sociedad & Atiende a emprendedores, comerciantes y agricultores con el mismo trato. La ley de protección de datos impide compartir datos de los socios \cite{lopdp2021}. & Min 07:00, 45:00, 47:00. \\
+Técnica & La solución debe ser sencilla para el personal actual y convivir o integrarse con el sistema interno existente. & Min 20:00, 34:00. Confirmar equipos e internet disponibles en la caja. \\
+\end{longtable}
