@@ -1,252 +1,43 @@
-% Responsable: Tahiny Chavarria
+% Responsable: Tahiny Mel Chavarria Cuenca
 \section{Plan de elicitación}
 \label{sec:elicitacion}
-El equipo reconstruirá el recorrido de una solicitud en la Caja de Ahorros 7 Colinas para determinar quién actualiza su estado, qué evidencia respalda cada cambio y cómo se comunica al solicitante. Se seguirá también el vínculo entre el crédito, sus cuotas y los pagos. Se conserva el código P4 de E1 para la función directiva. Al convocar se verificará con la representación legal qué cargos existen y qué funciones recaen en una misma persona.
+El equipo busca reconstruir el recorrido de una solicitud de la Caja de Ahorros 7 Colinas hasta el último pago. Para cada cambio de estado se identificará quién interviene, qué documento lo respalda y qué puede consultar el socio. La entrevista ENTR-01 es el punto de partida. Las sesiones S01 a S06 son propuestas de contraste, sujetas al acceso que facilite el representante legal.
 
-\subsection{Técnicas y justificación por rol}
+\subsection{Selección de técnicas}
+La selección sigue el criterio de adecuar la técnica a la fuente y al tipo de información buscada \cite{pohl2025,ireb2026}. Una entrevista permite profundizar en una excepción. La observación permite distinguir lo que el personal describe de lo que efectivamente registra. El cuestionario permite comparar experiencias de varios socios con las mismas preguntas.
 
-La tabla~\ref{tab:tecnicas} vincula cada rol con la información que
-se requiere para definir el SGMC. Las entrevistas semiestructuradas
-permitirán explicar decisiones y excepciones. La observación
-permitirá contrastar la secuencia del proceso con la práctica.
-El cuestionario recogerá respuestas comparables sobre la experiencia
-de los solicitantes. Se emplearán casos anonimizados cuando la sesión
-requiera revisar expedientes o comprobantes.
-
-\begingroup
-\small
-\setlength{\tabcolsep}{3pt}
-\begin{longtable}{@{}>{\raggedright\arraybackslash}p{.06\linewidth}>{\raggedright\arraybackslash}p{.24\linewidth}>{\raggedright\arraybackslash}p{.44\linewidth}>{\raggedright\arraybackslash}p{.19\linewidth}@{}}
-\caption{Técnicas de elicitación y justificación por rol}\label{tab:tecnicas}\\
+\par\begingroup\small\setlength{\tabcolsep}{3pt}
+\noindent\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{3.5cm}>{\raggedright\arraybackslash}p{3.3cm}>{\raggedright\arraybackslash}X@{}}
 \toprule
-ID & Rol y técnica & Información buscada y justificación & Instrumento \\
-\midrule
-\endfirsthead
+Fuente & Técnica & Qué se busca comprobar \\\midrule
+Representante legal & Entrevista semiestructurada & Objetivos, autorización de excepciones y relación del SGMC con el sistema actual. \\
+Asesor de crédito & Recorrido observado & Qué se registra cuando faltan documentos y cuándo puede decidir el asesor. \\
+Gerencia, jefe de crédito y órganos directivo y de control & Entrevista conjunta & Quiénes intervienen en montos altos, qué umbral aplican y dónde consta la decisión. \\
+Cajero(a) & Observación en ventanilla & Cómo se distingue la entrega del dinero del registro de una cuota y qué comprobante se emite. \\
+Encargado de cobranza & Recorrido y entrevista & Cómo verifica un depósito, trata referencias repetidas y registra avisos y recargos. \\
+Socio & Cuestionario individual & Dificultad para completar el trámite, conocer el estado y consultar saldo y vencimientos. \\
+Representante legal y órgano de control & Revisión documental & Comparar un formato vacío de reporte a la SEPS con los datos disponibles en cartera. \\
+\bottomrule\end{tabularx}\par\endgroup
+
+El analista financiero y el personal administrativo se consultarán a través del representante legal si surge una duda sobre cálculos o registros. Para la SEPS se revisarán los formatos que facilite la Caja. La cobranza judicial queda fuera del alcance, por lo que no se prevé entrevistar a los abogados.
+
+\subsection{Agenda de contraste}
+Tahiny gestionará el acceso y confirmará el horario. Freddy verificará el consentimiento y custodiará las evidencias. Jonathan contrastará los resultados con los modelos y los requisitos. Los tiempos son estimaciones de trabajo por sesión.
+\par\begingroup\small\setlength{\tabcolsep}{3pt}
+\noindent\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{2.5cm}>{\raggedright\arraybackslash}p{3.8cm}>{\raggedright\arraybackslash}X@{}}
 \toprule
-ID & Rol y técnica & Información buscada y justificación & Instrumento \\
-\midrule
-\endhead
-\bottomrule
-\endfoot
+Sesión & Participante e instrumento & Resultado esperado \\\midrule
+S06, 15 min & Representante legal, guion & Semana 9. Acordar la fuente de datos y recoger cifras del último mes cerrado. \\
+S01, 35 min & Asesor de crédito, guía & Semana 9. Seguir una solicitud incompleta y otra lista para evaluación. \\
+S02, 30 min & Gerencia, jefe de crédito y ambos órganos, guion & Semana 10. Contrastar dos montos a cada lado del umbral y el caso de igualdad. \\
+S03, 30 min & Cajero(a), guía & Semana 10. Reconstruir un pago en ventanilla con datos ficticios. \\
+S04, 30 min & Encargado de cobranza, guía y guion & Semana 10. Comparar un depósito confirmado con uno sin identificar. \\
+S05, 10 min por socio & Socios, cuestionario & Semana 10. Recoger experiencias de solicitudes negadas, en trámite y desembolsadas. \\
+\bottomrule\end{tabularx}\par\endgroup
 
-P1 & Comité de crédito. Entrevista semiestructurada.
-& Identificar qué información utiliza para resolver una solicitud,
-cómo registra la decisión y cómo trata las excepciones. La entrevista
-permite preguntar por el fundamento de esas decisiones a quien las emite.
-& Guion de entrevista. \\
-\addlinespace
+\subsection{Aplicación y análisis}
+Se emplearán los archivos \path{instrumentos/guion.tex}, \path{instrumentos/cuestionario.tex} e \path{instrumentos/guia_observacion.tex} de E1. Se solicitará permiso para tomar notas y autorización separada para grabar. Si aparecen datos personales, se detendrá el recorrido hasta ocultarlos. Los originales se conservarán con acceso restringido.
 
-P2 & Dirección Financiera / Tesorería. Entrevista semiestructurada
-con recorrido de un caso.
-& Distinguir la orden de desembolso de su confirmación y determinar
-cuándo se remite el asiento al sistema contable. Un caso anonimizado
-permite seguir cada paso y reconocer qué registro lo respalda.
-& Guion de entrevista. \\
-\addlinespace
+Se invitará a socios disponibles sin recopilar nombres ni correos. Antes de aplicar S05 se probarán los saltos con dos situaciones ficticias, excluidas del recuento. Se informará la base válida de cada pregunta y las omisiones por separado. Para B3 y E1 se calculará la mediana por ítem. En D3 cada opción se contará por persona, por lo que la suma puede superar el 100\,\%. Se agruparán los comentarios por etapa, sin extrapolar la muestra a toda la Caja.
 
-P3 & Analista de crédito. Observación directa.
-& Identificar cómo revisa expedientes, qué datos consulta y cuándo
-devuelve una solicitud incompleta. La observación permite registrar
-la secuencia, las esperas y los traspasos entre roles.
-& Guía de observación. \\
-\addlinespace
-
-P4 & Dirección. Entrevista semiestructurada breve.
-& Validar qué resultados institucionales se esperan y qué decisiones
-de alcance requieren respaldo. La consulta en un hito aprovecha su
-influencia sobre el proyecto y concentra la sesión en las decisiones
-de su competencia.
-& Guion de entrevista, con preguntas sobre objetivos y alcance. \\
-\addlinespace
-
-P5 & Auditoría interna. Entrevista semiestructurada.
-& Precisar qué reportes y eventos de bitácora permiten reconstruir
-una resolución, un desembolso o una corrección de pago. La entrevista
-permite identificar qué evidencia utiliza este rol durante una revisión.
-& Guion de entrevista, con preguntas sobre control y trazabilidad. \\
-\addlinespace
-
-P6 & Unidad de TIC. Entrevista semiestructurada.
-& Confirmar permisos, condiciones de despliegue y canales viables para
-intercambiar datos con el correo institucional, la central de riesgo,
-el banco y el sistema contable. La consulta permite identificar las
-restricciones técnicas antes de definir las interfaces.
-& Guion de entrevista, con preguntas sobre accesos e intercambios. \\
-\addlinespace
-
-P7 & Solicitante / beneficiario. Cuestionario.
-& Comparar la experiencia de varios usuarios al presentar documentos,
-consultar el estado del trámite y entender las cuotas. Las preguntas
-comunes permiten reconocer dificultades recurrentes y las respuestas
-abiertas ayudan a precisar en qué etapa aparecen.
-& Cuestionario de elicitación. \\
-\addlinespace
-
-P8 & Gestor de cobranza. Observación directa.
-& Identificar qué información consulta para dar seguimiento a los pagos
-y qué pasos sigue ante un pago sin identificar o un vencimiento.
-Observar un caso permite registrar las consultas y verificaciones
-que realiza antes de actuar.
-& Guía de observación. \\
-\addlinespace
-
-P9 & Garante. Entrevista semiestructurada breve.
-& Conocer qué información recibe antes de aceptar la garantía y qué
-dudas tiene sobre el compromiso. La entrevista permite profundizar
-en esas dudas durante una consulta puntual.
-& Guion de entrevista, con preguntas sobre la aceptación de la garantía. \\
-\addlinespace
-
-P10 & Asesoría jurídica. Entrevista semiestructurada focalizada.
-& Aclarar qué documentos, condiciones de garantía y excepciones
-requieren revisión jurídica. La consulta se plantea cuando existan
-casos o documentos concretos que revisar, de acuerdo con la
-participación puntual del rol.
-& Guion de entrevista, con preguntas sobre documentos y excepciones. \\
-
-\end{longtable}
-\endgroup
-
-\subsection{Cronograma de sesiones}
-
-La tabla~\ref{tab:sesiones} organiza las sesiones de elicitación por
-semana y por rol. Durante la semana 5, Tahiny y Freddy confirmarán
-las fechas, horas y modalidades con la organización. Las duraciones
-son estimadas. Los códigos P1 a P10 corresponden al registro de
-partes interesadas.
-
-\begingroup
-\small
-\setlength{\tabcolsep}{3pt}
-\begin{longtable}{@{}>{\raggedright\arraybackslash}p{.12\linewidth}>{\raggedright\arraybackslash}p{.19\linewidth}>{\raggedright\arraybackslash}p{.20\linewidth}>{\raggedright\arraybackslash}p{.30\linewidth}>{\raggedright\arraybackslash}p{.10\linewidth}@{}}
-\caption{Cronograma propuesto de sesiones de elicitación}
-\label{tab:sesiones}\\
-\toprule
-Sesión / duración & Rol convocado & Técnica e instrumento
-& Objetivo de la sesión & A cargo \\
-\midrule
-\endfirsthead
-
-\toprule
-Sesión / duración & Rol convocado & Técnica e instrumento
-& Objetivo de la sesión & A cargo \\
-\midrule
-\endhead
-
-\bottomrule
-\endfoot
-
-S01. Sem. 6, 45 min
-& P3. Analista de crédito
-& Observación directa con la guía de observación.
-& Recorrer la revisión de un expediente anonimizado. Identificar
-qué documentos se verifican, cuándo se devuelve una solicitud
-y qué información se incluye en el informe de evaluación.
-& Freddy \\
-\addlinespace
-
-S02. Sem. 6, 30 min
-& P1. Comité de crédito
-& Entrevista semiestructurada con el guion de entrevista.
-& Revisar qué información recibe el Comité, qué criterios utiliza
-para resolver y cómo se documentan la decisión y sus excepciones.
-& Freddy \\
-\addlinespace
-
-S03. Sem. 7, 40 min
-& P2. Dirección Financiera / Tesorería
-& Entrevista semiestructurada con recorrido de un caso y guion
-de entrevista.
-& Distinguir la orden de desembolso de su confirmación. Identificar
-qué comprobante respalda la operación y cuándo se remite al
-sistema contable la información del desembolso o del cobro.
-& Freddy \\
-\addlinespace
-
-S04. Sem. 7, 40 min
-& P8. Gestor de cobranza
-& Observación directa con la guía de observación.
-& Identificar cómo se consultan cuotas y vencimientos, cómo se
-asocia un pago con su crédito y qué se hace cuando el pago carece
-de referencia o aparece duplicado.
-& Freddy \\
-\addlinespace
-
-S05. Sem. 8, 10 min por persona
-& P7. Solicitantes / beneficiarios
-& Aplicación individual del cuestionario.
-& Recoger respuestas comparables sobre la entrega de documentos,
-la consulta del estado y la comprensión de la tabla de
-amortización y de los recordatorios de pago.
-& Freddy \\
-\addlinespace
-
-S06. Sem. 8, 20 min
-& P9. Garante
-& Entrevista semiestructurada breve con el guion de entrevista.
-& Identificar qué información recibe antes de aceptar la garantía,
-qué dudas surgen y cómo queda registrada la aceptación.
-& Freddy \\
-\addlinespace
-
-S07. Sem. 8, 25 min, si se requiere
-& P10. Asesoría jurídica
-& Entrevista semiestructurada focalizada con el guion de entrevista.
-& Aclarar qué documentos o condiciones de garantía requieren
-revisión jurídica. Convocar la sesión si se identifican dudas
-concretas durante las sesiones anteriores.
-& Freddy \\
-\addlinespace
-
-S08. Sem. 9, 30 min
-& P5. Auditoría interna
-& Entrevista semiestructurada con el guion de entrevista.
-& Precisar los reportes de cartera y los eventos de bitácora
-necesarios para reconstruir una resolución, un desembolso
-o una corrección de pago.
-& Freddy \\
-\addlinespace
-
-S09. Sem. 9, 35 min
-& P6. Unidad de TIC
-& Entrevista semiestructurada con el guion de entrevista.
-& Confirmar los permisos, las condiciones de despliegue y los
-canales autorizados para intercambiar información con el correo
-institucional, el banco, la central de riesgo y el sistema contable.
-& Freddy \\
-\addlinespace
-
-S10. Sem. 9, 20 min
-& P4. Dirección
-& Entrevista semiestructurada breve con el guion de entrevista.
-& Revisar los resultados institucionales esperados y confirmar
-qué decisiones de alcance requieren respaldo institucional.
-& Freddy \\
-
-\end{longtable}
-\endgroup
-
-Tahiny coordinará las convocatorias con los contactos institucionales.
-Jonathan apoyará la revisión de casos y contrastará los hallazgos con
-el diagrama de contexto, la matriz poder--interés y el alcance
-propuesto. Freddy verificará el consentimiento antes de cada sesión
-y registrará la fecha efectiva, el código del rol, los hallazgos y
-los asuntos por confirmar. Los casos de revisión se trabajarán con
-material anonimizado.
-
-En la semana 10, el equipo consolidará los resultados e identificará
-qué cambios requieren validación. Si una sesión se aplaza, se
-registrará la nueva fecha y el punto que queda pendiente de confirmar.
-
-\subsection{Instrumentos y aplicación}
-\begin{description}
-\item[Entrevista.] \path{instrumentos/guion.tex}. Elegir el bloque del rol y pedir un caso habitual y una excepción. Reservar los últimos minutos para leer el resumen y recoger correcciones.
-\item[Cuestionario.] \path{instrumentos/cuestionario.tex}. Invitar por disponibilidad a personas con solicitudes en diferentes estados, incluidas las que desistieron. Probar los saltos con un caso denegado y otro desembolsado. Excluir las pruebas del recuento. Desactivar la captura de correo en la versión digital.
-\item[Observación.] \path{instrumentos/guia_observacion.tex}. Usar una ficha por recorrido. Si falta acceso a un caso anonimizado, solicitar una demostración con datos ficticios y registrar esa limitación.
-\end{description}
-Freddy verificará la participación voluntaria y pedirá autorización aparte para grabar. Si se rechaza la grabación, tomará solo las notas autorizadas. Separará los consentimientos de las fichas, restringirá los originales al equipo autorizado y acordará el plazo de conservación antes de recoger datos. Jonathan revisará que los extractos compartidos carezcan de identificadores.
-
-\subsection{Análisis y validación}
-Para B2 se calculará la proporción de respuestas válidas con al menos un reenvío. Para C3 se contará cuántas personas tuvieron que preguntar por su trámite. En B3 y E1 se presentarán la mediana y la distribución. Se indicará la base válida por ítem, separando omisiones y saltos. D3 admite varias marcas. Las respuestas abiertas se agruparán por etapa y dificultad. La muestra por disponibilidad describe a quienes respondieron.
-
-Jonathan contrastará B2 con S01 y las preguntas 10--11, C2--C3 con la pregunta 13 y D3 con S04 y las preguntas 25--28. Por ejemplo, si se relata que todo pago queda registrado pero se observa un comprobante sin referencia, se consultará a Tesorería cómo se resuelve antes de definir la regla. En la semana 10 cada duda tendrá código, evidencia, responsable y fecha de revisión. Solo se marcará como validada una regla cuando el rol competente confirme el caso y su resultado.
+Se compararán B2 con S01, C2 y C3 con el relato del asesor, y D3 con S03 y S04. Si el socio indica que pagó y la cuota sigue abierta, se distinguirán la fecha de envío del comprobante y la de verificación del abono. Cada diferencia se registrará con código de fuente, regla propuesta, responsable y fecha de revisión. El equipo devolverá el resumen al rol competente antes de aceptar la regla.
