@@ -1,3 +1,51 @@
 % Responsable: Jonathan Rivera
 \section{Requisitos funcionales candidatos}
 \label{sec:requisitos}
+
+Los requisitos se obtuvieron de la entrevista ENTR-01 y se limitan al alcance definido en la sección~\ref{sec:vision}. Cada uno describe una sola capacidad que se puede verificar, sigue la forma \emph{«El sistema deberá…»} recomendada por la norma ISO/IEC/IEEE 29148 \cite{iso29148} e indica el rol que la necesita y el minuto de la grabación que la respalda. Son candidatos: se validarán con el representante legal antes de la especificación.
+
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{1.1cm}>{\raggedright\arraybackslash}p{9.2cm}>{\raggedright\arraybackslash}p{2.6cm}>{\raggedright\arraybackslash}p{1.6cm}@{}}
+\caption{Requisitos funcionales candidatos del SGMC.}\label{tab:rf}\\
+\toprule
+\textbf{ID} & \textbf{Requisito} & \textbf{Rol que lo necesita} & \textbf{Fuente (min)} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{ID} & \textbf{Requisito} & \textbf{Rol que lo necesita} & \textbf{Fuente (min)} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\multicolumn{4}{@{}l}{\textit{Socios y solicitudes}} \\
+RF-01 & El sistema deberá registrar al socio con sus datos de identificación, contacto, lugar de residencia, actividad económica, ingresos mensuales, gastos y referencias personales. & Asesor de crédito & 09:00 \\
+RF-02 & El sistema deberá registrar una solicitud de crédito con el tipo de producto (microcrédito o consumo), el monto, el plazo solicitado y el asesor que la atiende. & Asesor de crédito & 08:00, 19:00 \\
+RF-03 & El sistema deberá registrar qué documentos de respaldo entregó el socio (copia de cédula, planilla de luz y rol de pago) e indicar cuáles faltan. & Asesor de crédito & 10:00--11:00 \\
+RF-04 & El sistema deberá impedir que una solicitud pase a evaluación mientras le falten datos o documentos obligatorios, y permitir registrar su negación por información incompleta. & Asesor de crédito & 11:00 \\
+\multicolumn{4}{@{}l}{\textit{Evaluación y decisión}} \\
+RF-05 & El sistema deberá mostrar el historial del socio en la caja: créditos anteriores, puntualidad de sus pagos y deudas pendientes. & Asesor de crédito & 12:00 \\
+RF-06 & El sistema deberá registrar la evaluación de la solicitud: capacidad de pago, endeudamiento y resultado de la consulta a la central de riesgo ingresado por el asesor. & Asesor de crédito & 12:00--17:00 \\
+RF-07 & El sistema deberá enviar a la instancia de decisión las solicitudes cuyo monto supere el límite que puede aprobar un asesor de crédito. & Gerencia, jefe de crédito & 17:00 \\
+RF-08 & El sistema deberá registrar la decisión sobre cada solicitud (aprobada o negada), su motivo, quién la tomó y la fecha. & Asesor de crédito, instancia de decisión & 13:00--18:00 \\
+RF-09 & El sistema deberá registrar la fecha y el medio con que se comunicó la decisión al socio. & Asesor de crédito & 13:00--14:00 \\
+\multicolumn{4}{@{}l}{\textit{Condiciones del crédito y desembolso}} \\
+RF-10 & El sistema deberá calcular la tabla de amortización por cuota fija a partir del monto, la tasa de interés y el plazo del crédito aprobado. & Asesor de crédito & 21:00, 54:00 \\
+RF-11 & El sistema deberá incluir en la tabla de amortización el seguro de desgravamen, el ahorro programado y la contribución SOLCA, y permitir descontar del crédito el valor de apertura de cuenta. & Asesor de crédito & 21:00--24:00 \\
+RF-12 & El sistema deberá permitir que el socio elija la fecha de pago entre el día 1 y el día 10 de cada mes, y trasladar al siguiente día hábil la cuota que caiga en feriado. & Socio & 22:00--23:00 \\
+RF-13 & El sistema deberá registrar la entrega del dinero del crédito aprobado con su comprobante de retiro. & Cajero(a) & 26:00--27:00 \\
+\multicolumn{4}{@{}l}{\textit{Pagos}} \\
+RF-14 & El sistema deberá registrar cada pago con su canal (ventanilla, depósito o transferencia), monto, fecha y número de comprobante, y asociarlo al crédito y a la cuota que cubre. & Cajero(a), encargado de cobranza & 30:00--33:00 \\
+RF-15 & El sistema deberá marcar como pendientes de verificación los pagos por depósito o transferencia hasta que el personal confirme que el dinero llegó a la cuenta de la caja. & Encargado de cobranza & 32:00--33:00 \\
+RF-16 & El sistema deberá aplicar al saldo del crédito los pagos anticipados y la precancelación, y recalcular las cuotas pendientes. & Socio, cajero(a) & 32:00 \\
+\multicolumn{4}{@{}l}{\textit{Atraso y cobranza}} \\
+RF-17 & El sistema deberá calcular los días de atraso de cada cuota desde el día siguiente a su fecha de pago y la mora correspondiente. & Encargado de cobranza & 35:00--36:00 \\
+RF-18 & El sistema deberá generar, antes de la fecha de pago, la lista de socios con cuotas por vencer y su número de teléfono para el aviso por mensaje de texto. & Asesor de crédito & 29:00 \\
+RF-19 & El sistema deberá registrar cada gestión de cobranza (mensaje, llamada o visita), su fecha, el resultado y el recargo por notificación aplicado. & Asesor de crédito, encargado de cobranza & 28:00--30:00, 37:00 \\
+RF-20 & El sistema deberá registrar los acuerdos de pago con el socio y su fecha comprometida, e indicar si se cumplieron. & Encargado de cobranza & 37:00--38:00 \\
+RF-21 & El sistema deberá registrar la reestructuración de un crédito con su nuevo plazo y nueva tabla de amortización. & Representante legal & 39:00 \\
+RF-22 & El sistema deberá cerrar el crédito cuando se registre el pago que deja su saldo en cero. & Cajero(a) & 39:00--40:00 \\
+\multicolumn{4}{@{}l}{\textit{Consulta e informes}} \\
+RF-23 & El sistema deberá permitir al socio consultar el estado de su solicitud, el saldo de su crédito, sus próximas cuotas y los pagos registrados. & Socio & 53:00 \\
+RF-24 & El sistema deberá generar un reporte mensual de la cartera con los créditos vigentes, los créditos en atraso, sus días de atraso y los montos adeudados. & Representante legal & 43:00 \\
+\end{longtable}
+
+Los requisitos RF-01 a RF-04 responden al objetivo OB-1; RF-14 a RF-16, al objetivo OB-2; y RF-23, al objetivo OB-3 (tabla~\ref{tab:objetivos}). La relación de cada requisito con su evidencia consta en el manifiesto de la entrega.
