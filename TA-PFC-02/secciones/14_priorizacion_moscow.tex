@@ -1,3 +1,62 @@
 % Responsable: Tahiny Chavarria
 \section{Priorización MoSCoW}
 \label{sec:moscow}
+La primera versión propuesta para la Caja de Ahorros 7 Colinas debe permitir seguir una solicitud hasta el cierre del crédito, verificar los pagos y dar al socio acceso a su información. Estos tres resultados corresponden a OB-1, OB-2 y OB-3 de la tabla~\ref{tab:objetivos}. La tabla~\ref{tab:moscow} conserva los identificadores de la tabla~\ref{tab:rf}, donde consta el minuto de ENTR-01 que respalda cada requisito. Las prioridades se proponen para validación con el representante legal.
+
+\subsection{Criterio de decisión}
+\begin{description}[itemsep=2pt]
+\item[Must (18)] Imprescindible para lograr un objetivo o evitar errores de decisión, saldo o cobro sin un control alternativo suficiente.
+\item[Should (4)] Aporta un control importante que puede mantenerse temporalmente con un procedimiento alternativo.
+\item[Could (1)] Reduce trabajo operativo y puede aplazarse sin cambiar la deuda ni el estado del trámite.
+\item[Won't (1)] Se excluye de esta primera versión y se reconsiderará antes de ampliar el piloto.
+\end{description}
+
+\begingroup
+\small
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.14}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{2.8cm}>{\raggedright\arraybackslash}p{1.9cm}>{\raggedright\arraybackslash}p{4.7cm}>{\raggedright\arraybackslash}p{5.8cm}@{}}
+\caption{Prioridad propuesta por requisito funcional para la primera versión del SGMC.}\label{tab:moscow}\\
+\toprule
+\textbf{Requisito} & \textbf{Prioridad} & \textbf{Valor para la Caja o el socio} & \textbf{Riesgo de aplazarlo y alternativa cuando procede}\\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Requisito} & \textbf{Prioridad} & \textbf{Valor para la Caja o el socio} & \textbf{Riesgo de aplazarlo y alternativa cuando procede}\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\textbf{RF-01}\par Ficha del socio & Must & Vincula al titular con sus ingresos, gastos y referencias. & Sin una ficha única, el asesor podría evaluar una solicitud con datos de otra persona. \\
+\textbf{RF-02}\par Solicitud & Must & Identifica producto, monto, plazo y asesor responsable. & Sin estos datos no se pueden reconstruir las condiciones solicitadas ni determinar quién atiende el trámite. \\
+\textbf{RF-03}\par Documentos & Must & Permite al asesor indicar al socio qué respaldos faltan. & Una omisión impediría distinguir un expediente completo de otro que requiere corrección. \\
+\textbf{RF-04}\par Control de integridad & Must & Impide evaluar un expediente incompleto y deja constancia de su negación. & Sin el bloqueo se podría decidir con información insuficiente y perder el motivo del rechazo. \\
+\textbf{RF-05}\par Historial interno & Should & Permite contrastar deudas y puntualidad antes de evaluar. & Consultar por separado aumenta el riesgo de omitir una deuda. El asesor puede revisar temporalmente el sistema actual si conserva acceso. \\
+\textbf{RF-06}\par Evaluación & Must & Conserva la capacidad de pago, el endeudamiento y el resultado externo ingresado por el asesor. & Sin este registro se pierde el fundamento de la recomendación de crédito. \\
+\textbf{RF-07}\par Derivación por monto & Must & Envía las solicitudes que superan el límite del asesor a la instancia competente. & Una solicitud de monto alto podría resolverse sin la intervención requerida. \\
+\textbf{RF-08}\par Decisión & Must & Deja constancia del resultado, motivo, responsable y fecha. & Sin una decisión verificable se podría tramitar la entrega de un crédito negado. \\
+\textbf{RF-09}\par Comunicación de la decisión & Should & Permite comprobar cuándo y por qué medio se informó al socio. & Una comunicación omitida puede pasar inadvertida. El asesor puede llevar una bitácora temporal de llamadas. \\
+\textbf{RF-10}\par Cuota fija & Must & Convierte el monto aprobado, la tasa y el plazo en un calendario de cuotas. & Un cálculo inconsistente alteraría los importes exigibles y el saldo que consulta el socio. \\
+\textbf{RF-11}\par Cargos y apertura & Must & Desglosa seguro, ahorro y SOLCA y permite descontar la apertura de cuenta. & Omitir un concepto cambia el valor de la cuota o el importe neto que recibe el socio. \\
+\textbf{RF-12}\par Vencimientos & Must & Respeta el día elegido entre el 1 y el 10 y ajusta los feriados al siguiente día hábil. & Usar la fecha original podría generar mora antes del vencimiento efectivo. \\
+\textbf{RF-13}\par Entrega del dinero & Must & Vincula el desembolso registrado por caja con el comprobante de retiro. & Sin el comprobante se puede confundir una aprobación con una entrega efectuada. \\
+\textbf{RF-14}\par Registro del pago & Must & Asocia canal, monto, fecha y comprobante con el crédito y la cuota que corresponden. & Un abono mal asignado deja una deuda ficticia en un crédito y reduce indebidamente otra. \\
+\textbf{RF-15}\par Verificación bancaria & Must & Distingue el comprobante recibido del ingreso confirmado por cobranza. & Aceptar una transferencia sin verificar puede reducir el saldo aunque la Caja no haya recibido el dinero. \\
+\textbf{RF-16}\par Pagos anticipados & Must & Actualiza el saldo y las cuotas tras un anticipo o una precancelación. & Mantener la tabla anterior podría generar cobros sobre capital ya pagado. \\
+\textbf{RF-17}\par Atraso y mora & Must & Calcula los días de atraso a partir del día siguiente al vencimiento y determina la mora. & Un día de diferencia afecta el importe exigido y la clasificación de la cartera. \\
+\textbf{RF-18}\par Lista de avisos & Could & Ahorra al asesor la selección manual de socios y teléfonos para los recordatorios. & Puede omitirse un aviso. Se propone revisar los próximos vencimientos de forma manual mientras el volumen lo permita. \\
+\textbf{RF-19}\par Gestiones y recargos & Must & Relaciona cada recargo con la fecha, el medio y el resultado de la gestión. & Sin respaldo se podría repetir un cargo por la misma notificación o dejar un cobro sin explicar. \\
+\textbf{RF-20}\par Acuerdos de pago & Should & Permite conocer la fecha comprometida y comprobar el cumplimiento antes de contactar al socio. & Una promesa olvidada puede provocar llamadas improcedentes. Cobranza puede revisar a diario un registro de acuerdos. \\
+\textbf{RF-21}\par Reestructuración & Won't & Permite sustituir el plazo y la tabla de un crédito renegociado. & Aplazarla exige gestionar esos casos por separado. Se excluyen del piloto para evitar que dos calendarios rijan la misma deuda sin una regla de sustitución validada. \\
+\textbf{RF-22}\par Cierre del crédito & Must & Retira de la cartera activa el crédito cuyo último pago confirmado deja el saldo en cero. & Una obligación cancelada podría seguir activa y generar nuevas gestiones de cobro. \\
+\textbf{RF-23}\par Consulta del socio & Must & Permite consultar el trámite, saldo, cuotas y pagos propios sin acudir a la Caja. & Sin esta función no se alcanza OB-3. Antes de habilitarla se debe verificar que cada socio solo pueda acceder a su información. \\
+\textbf{RF-24}\par Reporte mensual & Should & Permite al representante legal revisar cartera vigente y atrasada, días de atraso y montos. & La consolidación manual puede introducir diferencias. Se mantiene el procedimiento actual hasta contrastar ambos reportes. \\
+\end{longtable}
+\endgroup
+
+\subsection{Condiciones para revisar la prioridad}
+La consulta del historial se mantiene en \emph{Should} mientras el asesor pueda consultar el sistema interno. Si el SGMC lo reemplaza desde el primer día, el historial deberá estar disponible antes de iniciar las evaluaciones. La misma revisión se aplica al reporte mensual si desaparece el procedimiento que usa el representante legal.
+
+Para el piloto se propone trabajar con créditos que conserven las condiciones originales. Antes de admitir reestructuraciones, la Caja deberá precisar desde qué fecha rige la nueva tabla y cómo se conservan los pagos anteriores. Si un crédito requiere renegociación durante el piloto, el representante legal deberá definir qué registro conserva el saldo oficial antes de modificar su calendario.
+
+La lista preventiva de avisos puede esperar porque el asesor puede preparar los contactos manualmente. En cambio, registrar una gestión que genera un recargo es imprescindible desde el primer cobro. Esta diferencia explica por qué dos funciones de cobranza tienen prioridades distintas.
