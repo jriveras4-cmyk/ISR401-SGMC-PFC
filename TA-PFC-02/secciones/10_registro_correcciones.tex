@@ -1,3 +1,37 @@
 % Responsable: Freddy Rochina
-\section{Registro de correcciones de la entrega 1}
+\section{Registro de correcciones de la Entrega 1}
 \label{sec:correcciones}
+
+En la Tabla~\ref{tab:correcciones_e1} se documentan las observaciones recibidas sobre la primera entrega (E1) del Proyecto Fin de Curso, junto con la acción correctiva aplicada, el archivo intervenido y la referencia al commit correspondiente.
+
+\begin{table}[htbp]
+\centering
+\caption{Registro de observaciones y correcciones aplicadas tras la Entrega 1.}
+\label{tab:correcciones_e1}
+\small
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{3.2cm} X >{\raggedright\arraybackslash}p{3.4cm} >{\raggedright\arraybackslash}p{2.3cm}@{}}
+\toprule
+\textbf{Observación en E1} & \textbf{Corrección realizada} & \textbf{Archivo} & \textbf{Commit} \\
+\midrule
+Organización pendiente & Se completó la caracterización real de la Caja de Ahorros 7 Colinas (roles, procesos y problema) a partir de la entrevista \texttt{ENTR-01}. & \texttt{01\_organizacion.tex} & \textit{(Completar hash)} \\
+\addlinespace
+Sin carta ni primer contacto & Se documentó el primer contacto y el Formulario de Consentimiento Informado suscrito por el Representante Legal (\texttt{ENTR-01}). & \texttt{07\_etica\_datos.tex}, \texttt{MANIFIESTO.md} & \textit{(Completar hash)} \\
+\addlinespace
+Marcas ``[Pendiente]'' de plantilla & Se eliminaron todas las marcas de plantilla y se automatizó su detección mediante \texttt{scripts/verificar.sh}. & Todas las secciones y \texttt{verificar.sh} & \textit{(Completar hash)} \\
+\addlinespace
+README sin compilación & Se agregaron los comandos reproducibles de compilación con \texttt{latexmk} y \texttt{pdflatex}/\texttt{bibtex} y la verificación en \textit{Actions}. & \texttt{README.md} & \textit{(Completar hash)} \\
+\addlinespace
+Sin \texttt{main.pdf} & Se configuró la compilación automática en GitHub Actions y se generó el PDF compilado de la entrega. & \texttt{PFC/E1/main.pdf}, \texttt{compilar.yml} & \textit{(Completar hash)} \\
+\addlinespace
+PDF del SGA sin la tarea & Se verificó la generación e inclusión del documento completo antes de subir el entregable al SGA. & \texttt{main.pdf} (entrega en SGA) & N/A (SGA) \\
+\addlinespace
+Secciones no incluidas en \texttt{main.tex} & Se incluyeron todas las secciones con \texttt{\textbackslash input} y se validó automáticamente en el paso 1 de \texttt{verificar.sh}. & \texttt{main.tex}, \texttt{verificar.sh} & \textit{(Completar hash)} \\
+\addlinespace
+Declaración de IA con Codex & Se actualizó la declaración de uso de IA con transparencia sobre las herramientas empleadas por el equipo y su alcance real. & \texttt{08\_declaracion\_ia.tex}, \texttt{16\_declaracion\_ia.tex} & \textit{(Completar hash)} \\
+\addlinespace
+Objetivos sin medir & Se reformularon los objetivos y criterios de éxito con indicadores verificables y métricas alineadas al alcance. & \texttt{02\_vision\_alcance.tex} & \textit{(Completar hash)} \\
+\addlinespace
+Instrumentos incompletos o con desbordes & Se corrigieron los roles reales de la entidad y se ajustaron las tablas en guion, cuestionario y guía de observación. & \texttt{PFC/E1/instrumentos/*.tex} & \textit{(Completar hash)} \\
+\bottomrule
+\end{tabularx}
+\end{table}
