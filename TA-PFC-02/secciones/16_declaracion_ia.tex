@@ -1,3 +1,23 @@
 % Responsable: Freddy Rochina
 \section{Declaración de uso de inteligencia artificial}
-\label{sec:ia}
+\label{sec:declaracion_ia}
+
+En cumplimiento de las normas de integridad académica de la Universidad Técnica Estatal de Quevedo, el equipo declara de manera transparente el uso de herramientas de inteligencia artificial generativa durante la elaboración de la Entrega 2 (\texttt{TA-PFC-02}). Todo contenido generado o asistido fue revisado, contrastado con la evidencia primaria (\texttt{ENTR-01}) y asumido bajo responsabilidad de los integrantes.
+
+\begin{table}[htbp]
+\centering
+\caption{Herramientas de IA empleadas, alcance de uso y verificación humana en la Entrega 2.}
+\label{tab:uso_ia_e2}
+\small
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{2.5cm} >{\raggedright\arraybackslash}p{2.3cm} X X@{}}
+\toprule
+\textbf{Herramienta} & \textbf{Integrante(s)} & \textbf{Actividades asistidas} & \textbf{Verificación humana aplicada} \\
+\midrule
+Claude & Jonathan Rivera & Estructuración del repositorio, script verificador (\texttt{verificar.sh}), flujo de compilación automática en GitHub Actions, redacción y ajuste de las secciones 01 a 04, figuras, ordenamiento de la transcripción de \texttt{ENTR-01} y borrador de los 24 requisitos funcionales candidatos. & Revisión manual de cada requisito frente a la grabación de video \texttt{ENTR-01} (minutos indicados en la tabla~\ref{tab:rf}), pruebas de compilación y validación de consistencia con la plantilla. \\
+\addlinespace
+Gemini & Freddy Rochina & Revisión de formato y desbordes en \LaTeX{} (\texttt{07\_etica\_datos.tex}), estructuración de la tabla de correcciones de la E1 (\texttt{10\_registro\_correcciones.tex}), elaboración de un borrador guía inicial y posterior comparación/revisión de errores de compilación sobre la versión desarrollada por el integrante para \texttt{13\_analisis\_requisitos.tex}, y apoyo en la actualización de los manifiestos de evidencias y en el formato de esta declaración (\texttt{16\_declaracion\_ia.tex}). & Verificación directa de huellas SHA-256 en PowerShell, contraste con las observaciones de la Entrega 1, validación de citas con \texttt{referencias.bib} y verificación de acceso restringido en el SGA. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\textbf{Datos no compartidos con herramientas de IA:} No se cargaron documentos de identidad, firmas manuscritas, números de cédula ni grabaciones de video sin censurar en plataformas de inteligencia artificial. Las consultas se realizaron únicamente con texto anonimizado bajo el código \texttt{ENTR-01}, en concordancia con la Ley Orgánica de Protección de Datos Personales \cite{lopdp2021} y su Reglamento General \cite{rlopdp2023}.
