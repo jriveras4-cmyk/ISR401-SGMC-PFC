@@ -1,3 +1,49 @@
 % Responsable: Freddy Rochina
-\section{Análisis de requisitos}
+\section{Análisis de requisitos: conflictos, dependencias y completitud}
 \label{sec:analisis}
+
+A partir de los 24 requisitos funcionales candidatos (tabla~\ref{tab:rf}) y de la priorización MoSCoW propuesta (tabla~\ref{tab:moscow}), se aplicó un análisis de calidad siguiendo los criterios de consistencia, completitud y no ambigüedad de la norma ISO/IEC/IEEE 29148 \cite{iso29148} y la guía IREB \cite{ireb2026}.
+
+\subsection{Conflictos identificados y propuesta de resolución}
+La Tabla~\ref{tab:conflictos} resume tres conflictos detectados entre requisitos operativos, restricciones normativas y el sistema interno que la Caja utiliza actualmente.
+
+\begin{table}[htbp]
+\centering
+\caption{Conflictos identificados entre requisitos candidatos y resolución propuesta.}
+\label{tab:conflictos}
+\small
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{1.2cm} >{\raggedright\arraybackslash}p{2.3cm} X X@{}}
+\toprule
+\textbf{ID} & \textbf{Requisitos} & \textbf{Descripción del conflicto} & \textbf{Resolución propuesta} \\
+\midrule
+CF-01 & RF-05, RF-17 vs. sistema actual & Registrar el historial de pagos y calcular atrasos en el SGMC puede generar doble registro y saldos distintos frente al sistema interno vigente en la Caja. & Definir una única fuente oficial del saldo: durante el piloto, el sistema actual mantiene el respaldo contable y RF-05 permanece en \emph{Should} hasta acordar una migración o integración formal. \\
+\addlinespace
+CF-02 & RF-23 vs. LOPDP & Permitir que el socio consulte su estado de crédito y pagos (RF-23) exige exponer datos financieros personales, lo cual entra en tensión con el principio de confidencialidad de la LOPDP \cite{lopdp2021, rlopdp2023}. & Restringir el acceso mediante autenticación individual y autorización por rol, garantizando que cada socio visualice únicamente sus propios registros (criterio alineado con ISO/IEC 25010 \cite{iso25010}). \\
+\addlinespace
+CF-03 & RF-07 vs. agilidad de atención & Derivar a gerencia o jefe de crédito toda solicitud que supere el límite del asesor (RF-07) añade un paso de revisión que puede ralentizar la respuesta esperada de 12 a 24 horas. & Parametrizar el monto límite del asesor y establecer alertas automáticas hacia la instancia competente, manteniendo trazabilidad de la fecha y hora de derivación y decisión (RF-08). \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Dependencias entre requisitos}
+La secuencia operativa del ciclo de crédito genera dependencias directas que deben respetarse durante el diseño y la implementación:
+\begin{itemize}[leftmargin=*]
+    \item \textbf{RF-02, RF-03 y RF-04 dependen de RF-01:} no se puede abrir una solicitud, listar respaldos ni bloquear expedientes incompletos sin la ficha única del socio.
+    \item \textbf{RF-06, RF-07 y RF-08 dependen de RF-04:} la evaluación, la derivación por monto y la decisión final solo proceden cuando el expediente supera el control de integridad documental.
+    \item \textbf{RF-10, RF-11 y RF-12 dependen de RF-08:} la tabla de amortización por cuota fija, los cargos (seguro de desgravamen, ahorro programado y SOLCA) y el ajuste de vencimientos requieren un crédito previamente aprobado.
+    \item \textbf{RF-13 depende de RF-10:} caja únicamente puede registrar el desembolso cuando existen las condiciones definitivas del calendario de cuotas.
+    \item \textbf{RF-15 y RF-16 dependen de RF-14:} la verificación bancaria de transferencias y la aplicación de pagos anticipados o precancelaciones operan sobre pagos previamente registrados.
+    \item \textbf{RF-17 y RF-22 dependen de RF-14 y RF-15:} el cálculo de días de atraso/mora y el cierre del crédito con saldo cero solo son confiables una vez confirmados los ingresos reales.
+    \item \textbf{RF-19 y RF-20 dependen de RF-17:} las gestiones de cobranza, los recargos por notificación y los acuerdos de pago se activan a partir del estado de mora de las cuotas.
+    \item \textbf{RF-23 y RF-24 dependen de RF-08, RF-10 y RF-14:} la consulta del socio y el reporte mensual consolidado reflejan el estado actualizado de solicitudes, cuotas y abonos.
+\end{itemize}
+
+\subsection{Análisis de completitud (vacíos por validar)}
+De acuerdo con los criterios de ingeniería de requisitos \cite{pohl2025}, los siguientes puntos requieren una segunda sesión de validación con el representante legal de la Caja de Ahorros 7 Colinas antes de pasar a la especificación detallada:
+\begin{enumerate}[leftmargin=*]
+    \item \textbf{Límite exacto de aprobación del asesor (RF-07):} definir el umbral numérico en dólares a partir del cual una solicitud se deriva obligatoriamente a gerencia o jefatura de crédito.
+    \item \textbf{Convivencia o reemplazo del sistema interno (RF-05, RF-24):} confirmar si el SGMC reemplazará desde el inicio a la herramienta actual o si funcionarán en paralelo durante el piloto.
+    \item \textbf{Cifras operativas base:} obtener el volumen aproximado de socios activos, solicitudes mensuales y tasa de mora para dimensionar el piloto y validar las prioridades \emph{Should} y \emph{Could}.
+    \item \textbf{Reglas de reestructuración (RF-21):} precisar desde qué fecha rige la nueva tabla de amortización y cómo se conservan los pagos previos si se habilita esta función tras el piloto.
+    \item \textbf{Tarifas de recargos y mora (RF-17, RF-19):} confirmar las fórmulas o montos fijos vigentes por cada gestión de cobranza y por día de atraso.
+\end{enumerate}
