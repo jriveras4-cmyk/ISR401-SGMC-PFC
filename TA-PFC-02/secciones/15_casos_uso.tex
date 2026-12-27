@@ -1,3 +1,144 @@
-% Responsable: Jonathan Rivera y Tahiny Chavarria
+% Responsable: Jonathan Rivera
 \section{Casos de uso}
 \label{sec:casosuso}
+
+\subsection{Diagrama de casos de uso}
+La figura~\ref{fig:casosuso} agrupa los 24 requisitos funcionales (sección~\ref{sec:requisitos}) en doce casos de uso. Los actores son los roles de la tabla~\ref{tab:partes}; el servicio de mensajes de texto es un actor secundario. CU-04 incluye a CU-05 porque cada aprobación genera la tabla de amortización, y CU-08 extiende a CU-07 porque solo los pagos por depósito o transferencia requieren verificación. La fuente editable es \path{TA-PFC-02/modelos/casos_uso.dot} (Graphviz).
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.95\textwidth]{casos_uso.png}
+\caption{Diagrama de casos de uso del SGMC.}
+\label{fig:casosuso}
+\end{figure}
+
+\begin{table}[htbp]
+\centering
+\caption{Casos de uso, actores y requisitos que cubren.}
+\label{tab:cu}
+\small
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{1.3cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{4.4cm}>{\raggedright\arraybackslash}p{2.6cm}@{}}
+\toprule
+\textbf{ID} & \textbf{Caso de uso} & \textbf{Actor} & \textbf{Requisitos} \\
+\midrule
+CU-01 & Registrar socio & Asesor de crédito & RF-01 \\
+CU-02 & Registrar solicitud & Asesor de crédito & RF-02, RF-03, RF-04 \\
+CU-03 & Evaluar solicitud & Asesor de crédito & RF-05, RF-06 \\
+CU-04 & Decidir solicitud & Asesor de crédito, instancia de decisión & RF-07, RF-08, RF-09 \\
+CU-05 & Generar tabla de amortización & Asesor de crédito & RF-10, RF-11, RF-12 \\
+CU-06 & Registrar desembolso & Cajero(a) & RF-13 \\
+CU-07 & Registrar pago & Cajero(a) & RF-14, RF-16, RF-22 \\
+CU-08 & Verificar pago & Encargado de cobranza & RF-15 \\
+CU-09 & Gestionar cobranza & Encargado de cobranza, asesor de crédito, servicio de mensajes & RF-17, RF-18, RF-19, RF-20 \\
+CU-10 & Reestructurar crédito & Representante legal & RF-21 \\
+CU-11 & Consultar crédito & Socio & RF-23 \\
+CU-12 & Generar reporte de cartera & Representante legal & RF-24 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Casos de uso detallados}
+Se detallan tres casos que cubren el registro de la solicitud, el control de pagos y la consulta del socio, que son las necesidades principales expresadas en la entrevista ENTR-01 (min 06:00 y 53:00).
+
+\begin{table}[htbp]
+\centering
+\caption{CU-02 Registrar solicitud.}
+\label{tab:cu02}
+\small
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{3cm}X@{}}
+\toprule
+\textbf{Actor principal} & Asesor de crédito \\
+\textbf{Requisitos} & RF-02, RF-03, RF-04 \\
+\textbf{Precondición} & El socio está registrado en el sistema (CU-01) y el asesor inició sesión. \\
+\midrule
+\textbf{Flujo principal} &
+\begin{enumerate}[nosep,leftmargin=*]
+\item El asesor busca al socio y elige crear una solicitud.
+\item El asesor ingresa el tipo de producto (microcrédito o consumo), el monto y el plazo.
+\item El asesor marca los documentos que entregó el socio: copia de cédula, planilla de luz y rol de pago.
+\item El sistema comprueba que estén todos los datos y documentos obligatorios.
+\item El sistema guarda la solicitud con estado «lista para evaluación», la fecha y el asesor responsable.
+\end{enumerate} \\
+\midrule
+\textbf{Flujo alternativo 4a: faltan datos o documentos} &
+\begin{enumerate}[nosep,leftmargin=*]
+\item El sistema indica qué datos o documentos faltan y guarda la solicitud con estado «incompleta».
+\item Si el socio entrega lo que falta, el asesor lo marca y el flujo vuelve al paso 4.
+\item Si el socio no lo entrega, el asesor registra la negación por información incompleta y el caso termina.
+\end{enumerate} \\
+\midrule
+\textbf{Postcondición} & La solicitud queda registrada como «lista para evaluación» o, en el flujo alternativo, como «incompleta» o «negada por información incompleta». \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{CU-07 Registrar pago.}
+\label{tab:cu07}
+\small
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{3cm}X@{}}
+\toprule
+\textbf{Actor principal} & Cajero(a) \\
+\textbf{Requisitos} & RF-14, RF-16, RF-22 \\
+\textbf{Precondición} & El socio tiene un crédito vigente con cuotas pendientes y el cajero inició sesión. \\
+\midrule
+\textbf{Flujo principal} &
+\begin{enumerate}[nosep,leftmargin=*]
+\item El cajero busca el crédito del socio.
+\item El sistema muestra las cuotas pendientes, la mora acumulada y el saldo.
+\item El cajero ingresa el canal de pago (ventanilla), el monto, la fecha y el número de comprobante.
+\item El sistema asocia el pago a la cuota más antigua pendiente y actualiza el saldo.
+\item Si el saldo queda en cero, el sistema cierra el crédito.
+\end{enumerate} \\
+\midrule
+\textbf{Flujo alternativo 3a: pago por depósito o transferencia} &
+\begin{enumerate}[nosep,leftmargin=*]
+\item El cajero elige el canal depósito o transferencia y registra el comprobante enviado por el socio.
+\item El sistema guarda el pago como «pendiente de verificación» y no actualiza el saldo.
+\item Se ejecuta CU-08 Verificar pago; al confirmarse, el flujo continúa en el paso 4.
+\end{enumerate} \\
+\midrule
+\textbf{Flujo alternativo 4a: pago mayor que la cuota} &
+\begin{enumerate}[nosep,leftmargin=*]
+\item El sistema aplica el excedente como pago anticipado y recalcula las cuotas pendientes.
+\end{enumerate} \\
+\midrule
+\textbf{Postcondición} & El pago queda registrado y asociado al crédito; el saldo se actualiza, o el pago queda pendiente de verificación. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{CU-11 Consultar crédito.}
+\label{tab:cu11}
+\small
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{3cm}X@{}}
+\toprule
+\textbf{Actor principal} & Socio \\
+\textbf{Requisitos} & RF-23 \\
+\textbf{Precondición} & El socio tiene acceso habilitado por la caja al SGMC. \\
+\midrule
+\textbf{Flujo principal} &
+\begin{enumerate}[nosep,leftmargin=*]
+\item El socio ingresa al sistema con sus credenciales.
+\item El sistema muestra sus solicitudes y créditos.
+\item El socio elige un crédito.
+\item El sistema muestra el saldo, las próximas cuotas con su fecha y monto, y los pagos registrados.
+\end{enumerate} \\
+\midrule
+\textbf{Flujo alternativo 2a: solo tiene una solicitud en trámite} &
+\begin{enumerate}[nosep,leftmargin=*]
+\item El sistema muestra el estado de la solicitud (incompleta, en evaluación, aprobada o negada) y el caso termina.
+\end{enumerate} \\
+\midrule
+\textbf{Flujo alternativo 4a: tiene cuotas atrasadas} &
+\begin{enumerate}[nosep,leftmargin=*]
+\item El sistema muestra además los días de atraso y la mora de cada cuota vencida.
+\end{enumerate} \\
+\midrule
+\textbf{Postcondición} & El socio conoce el estado de su crédito sin acudir a la caja. El sistema no modifica ningún dato. \\
+\bottomrule
+\end{tabularx}
+\end{table}
