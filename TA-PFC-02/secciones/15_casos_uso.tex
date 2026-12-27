@@ -37,6 +37,8 @@ CU-12 & Generar reporte de cartera & Representante legal & RF-24 \\
 \end{tabularx}
 \end{table}
 
+% Revisión de los flujos y condiciones de los casos detallados: Tahiny Mel Chavarria Cuenca
+\clearpage
 \subsection{Casos de uso detallados}
 Se detallan tres casos que cubren el registro de la solicitud, el control de pagos y la consulta del socio, que son las necesidades principales expresadas en la entrevista ENTR-01 (min 06:00 y 53:00).
 
@@ -53,7 +55,7 @@ Se detallan tres casos que cubren el registro de la solicitud, el control de pag
 \midrule
 \textbf{Flujo principal} &
 \begin{enumerate}[nosep,leftmargin=*]
-\item El asesor busca al socio y elige crear una solicitud.
+\item El asesor localiza al socio, verifica su identidad y abre una solicitud vinculada a su ficha.
 \item El asesor ingresa el tipo de producto (microcrédito o consumo), el monto y el plazo.
 \item El asesor marca los documentos que entregó el socio: copia de cédula, planilla de luz y rol de pago.
 \item El sistema comprueba que estén todos los datos y documentos obligatorios.
@@ -63,8 +65,8 @@ Se detallan tres casos que cubren el registro de la solicitud, el control de pag
 \textbf{Flujo alternativo 4a: faltan datos o documentos} &
 \begin{enumerate}[nosep,leftmargin=*]
 \item El sistema indica qué datos o documentos faltan y guarda la solicitud con estado «incompleta».
-\item Si el socio entrega lo que falta, el asesor lo marca y el flujo vuelve al paso 4.
-\item Si el socio no lo entrega, el asesor registra la negación por información incompleta y el caso termina.
+\item El sistema bloquea el paso a evaluación. Si el socio completa la información, el asesor actualiza la misma solicitud y vuelve al paso 4.
+\item Si el socio no aporta lo requerido y el asesor decide negar la solicitud, registra el motivo. El trámite termina sin pasar a evaluación.
 \end{enumerate} \\
 \midrule
 \textbf{Postcondición} & La solicitud queda registrada como «lista para evaluación» o, en el flujo alternativo, como «incompleta» o «negada por información incompleta». \\
@@ -85,26 +87,26 @@ Se detallan tres casos que cubren el registro de la solicitud, el control de pag
 \midrule
 \textbf{Flujo principal} &
 \begin{enumerate}[nosep,leftmargin=*]
-\item El cajero busca el crédito del socio.
+\item El cajero identifica al socio y selecciona el crédito que corresponde al comprobante.
 \item El sistema muestra las cuotas pendientes, la mora acumulada y el saldo.
-\item El cajero ingresa el canal de pago (ventanilla), el monto, la fecha y el número de comprobante.
-\item El sistema asocia el pago a la cuota más antigua pendiente y actualiza el saldo.
-\item Si el saldo queda en cero, el sistema cierra el crédito.
+\item El cajero selecciona la cuota e ingresa el canal (ventanilla), el monto, la fecha y el número de comprobante.
+\item El sistema vincula el pago al crédito y a la cuota seleccionada, aplica el importe una sola vez y actualiza el saldo.
+\item El sistema muestra el nuevo saldo. Si es cero, cierra el crédito. En otro caso, mantiene el crédito vigente.
 \end{enumerate} \\
 \midrule
 \textbf{Flujo alternativo 3a: pago por depósito o transferencia} &
 \begin{enumerate}[nosep,leftmargin=*]
-\item El cajero elige el canal depósito o transferencia y registra el comprobante enviado por el socio.
+\item El cajero indica la cuota, el canal bancario, la fecha, el monto y la referencia del comprobante.
 \item El sistema guarda el pago como «pendiente de verificación» y no actualiza el saldo.
-\item Se ejecuta CU-08 Verificar pago; al confirmarse, el flujo continúa en el paso 4.
+\item En CU-08, el encargado de cobranza contrasta el comprobante con el abono recibido. Si coincide, confirma el pago y se retoma el paso 4. Si no puede confirmarlo, termina el registro sin aplicar el importe ni cerrar el crédito.
 \end{enumerate} \\
 \midrule
-\textbf{Flujo alternativo 4a: pago mayor que la cuota} &
+\textbf{Flujo alternativo 4a: anticipo o precancelación} &
 \begin{enumerate}[nosep,leftmargin=*]
-\item El sistema aplica el excedente como pago anticipado y recalcula las cuotas pendientes.
+\item Si el socio realiza un pago anticipado, el sistema aplica el importe al saldo y recalcula las cuotas restantes. Si precancela la deuda, el saldo queda en cero. En ambos casos se continúa en el paso 5.
 \end{enumerate} \\
 \midrule
-\textbf{Postcondición} & El pago queda registrado y asociado al crédito; el saldo se actualiza, o el pago queda pendiente de verificación. \\
+\textbf{Postcondición} & El pago aplicado queda asociado al crédito y a la cuota, con el saldo actualizado. El crédito se cierra solo si el saldo llega a cero. Un pago bancario sin confirmar conserva el saldo anterior. \\
 \bottomrule
 \end{tabularx}
 \end{table}
@@ -123,9 +125,9 @@ Se detallan tres casos que cubren el registro de la solicitud, el control de pag
 \textbf{Flujo principal} &
 \begin{enumerate}[nosep,leftmargin=*]
 \item El socio ingresa al sistema con sus credenciales.
-\item El sistema muestra sus solicitudes y créditos.
-\item El socio elige un crédito.
-\item El sistema muestra el saldo, las próximas cuotas con su fecha y monto, y los pagos registrados.
+\item El sistema muestra únicamente las solicitudes y los créditos del socio autenticado, con el estado de cada solicitud.
+\item El socio selecciona un crédito y el sistema verifica que le pertenezca.
+\item El sistema muestra el saldo, las próximas cuotas con su fecha y monto, y los pagos registrados, distinguiendo los abonos aplicados de los que aún requieren verificación.
 \end{enumerate} \\
 \midrule
 \textbf{Flujo alternativo 2a: solo tiene una solicitud en trámite} &
@@ -133,12 +135,15 @@ Se detallan tres casos que cubren el registro de la solicitud, el control de pag
 \item El sistema muestra el estado de la solicitud (incompleta, en evaluación, aprobada o negada) y el caso termina.
 \end{enumerate} \\
 \midrule
+\textbf{Flujo alternativo 3a: acceso no autorizado} &
+Si el crédito solicitado no pertenece al socio autenticado, el sistema deniega la consulta y termina sin revelar datos del titular. \\
+\midrule
 \textbf{Flujo alternativo 4a: tiene cuotas atrasadas} &
 \begin{enumerate}[nosep,leftmargin=*]
 \item El sistema muestra además los días de atraso y la mora de cada cuota vencida.
 \end{enumerate} \\
 \midrule
-\textbf{Postcondición} & El socio conoce el estado de su crédito sin acudir a la caja. El sistema no modifica ningún dato. \\
+\textbf{Postcondición} & El socio consulta solo sus datos o recibe una denegación de acceso. En ambos casos se conservan las solicitudes, los saldos y los pagos originales. \\
 \bottomrule
 \end{tabularx}
 \end{table}
